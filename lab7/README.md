@@ -12,4 +12,4 @@ npm run dev
 npm run build
 ```
 
-[Открыть опубликованную работу](https://senkos1.github.io/web-todo-labs/lab7/). Сборка и публикация выполняются через GitHub Actions.
+[Открыть опубликованную работу](https://senkos1.github.io/web-todo-labs/lab7/). 
