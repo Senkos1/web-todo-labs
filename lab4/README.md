@@ -10,4 +10,4 @@ npm run build
 npx --yes http-server . -a 127.0.0.1 -p 8080
 ```
 
-Стили разбиты на модули с переменными и миксинами. [Открыть опубликованную версию](https://senkos1.github.io/web-todo-labs/lab4/).
+ [Открыть опубликованную версию](https://senkos1.github.io/web-todo-labs/lab4/).
