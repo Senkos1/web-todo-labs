@@ -1,0 +1,121 @@
+@use 'tokens' as t;
+
+.button {
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  padding: 0.52rem 0.7rem;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+  min-height: 2.5rem;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.primary:hover {
+  background: var(--accent-hover);
+}
+.secondary,
+.danger {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.secondary:hover,
+.danger:hover {
+  background: var(--pale);
+}
+.danger {
+  color: var(--accent);
+}
+[data-theme='dark'] .danger {
+  color: #ffad97;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.field {
+  width: 100%;
+  min-width: 0;
+  padding: 0.64rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 0.55rem;
+}
+.field::placeholder {
+  color: var(--muted);
+}
+.tasks {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+}
+.task {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+}
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  cursor: pointer;
+}
+.checkbox {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.task-name {
+  overflow-wrap: anywhere;
+}
+[data-done='true'] .task-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.empty {
+  padding: 1rem 0;
+}
+.dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: 90dvh;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.dialog::backdrop {
+  background: #1d1714ad;
+}
+.editor {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.2rem;
+}
+.editor .task-actions {
+  justify-content: end;
+}
+
+@include t.wide {
+  .task {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
