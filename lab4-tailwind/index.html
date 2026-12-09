@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач · ЛР №4 · Tailwind</title>
+  <link rel="stylesheet" href="dist/todo.css">
+</head>
+<body class="bg-[#f7f5f0] font-sans text-[#242323] dark:[color-scheme:dark] dark:bg-[#201d1c] dark:text-[#f7f1e9] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#ad3d25]">
+  <main class="mx-auto max-w-[56rem] px-4 pt-5 pb-16 sm:px-7">
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[#ded8ce] pb-4 dark:border-[#544944]">
+      <a class="inline-flex items-center gap-[.6rem] font-bold no-underline" href="./"><span class="grid size-8 place-items-center rounded-[.55rem] bg-[#ad3d25] text-white" aria-hidden="true">✓</span> Список задач</a>
+      <button class="min-h-10 cursor-pointer rounded-[.55rem] border px-[.7rem] py-[.52rem] leading-tight font-semibold border-[#ded8ce] bg-white hover:bg-[#eee9df] dark:border-[#544944] dark:bg-[#292524] dark:hover:bg-[#3a302d]" type="button" id="theme" aria-pressed="false">Тёмная тема</button>
+    </header>
+    <section class="pt-[2.8rem] pb-6">
+      <h1 class="text-[clamp(2.35rem,7vw,4.5rem)] leading-[1.05] font-bold tracking-[-.075em]">План на день</h1>
+      <p class="text-[#625e59] dark:text-[#c4b8af] mt-[.65rem]" id="summary" data-summary aria-live="polite"></p>
+    </section>
+    <div class="grid items-center gap-[.6rem] rounded-2xl border border-[#ded8ce] bg-[#eee9df] p-[.8rem] sm:grid-cols-[minmax(0,1fr)_auto] dark:border-[#544944] dark:bg-[#3a302d]">
+      <label class="sr-only" for="search">Поиск по названию</label>
+      <input class="w-full min-w-0 rounded-[.55rem] border border-[#ded8ce] bg-white px-[.8rem] py-[.64rem] placeholder:text-[#625e59] dark:border-[#544944] dark:bg-[#292524] dark:placeholder:text-[#c4b8af]" id="search" type="search" placeholder="Поиск по названию">
+      <button class="min-h-10 cursor-pointer rounded-[.55rem] border px-[.7rem] py-[.52rem] leading-tight font-semibold border-transparent bg-[#ad3d25] text-white hover:bg-[#8d2d19] dark:bg-[#c65339] dark:hover:bg-[#a7422b]" id="add" type="button">＋ Новая задача</button>
+    </div>
+    <section class="mt-[1.9rem]" aria-labelledby="open-title">
+      <h2 class="text-xl font-bold tracking-tight" id="open-title">В работе</h2>
+      <ul class="mt-[.6rem] grid list-none gap-2 p-0" id="open-tasks"></ul>
+      <p class="text-[#625e59] dark:text-[#c4b8af] py-4" id="open-empty">Задач в работе нет.</p>
+    </section>
+    <section class="mt-[1.9rem]" aria-labelledby="done-title">
+      <h2 class="text-xl font-bold tracking-tight" id="done-title">Выполнено</h2>
+      <ul class="mt-[.6rem] grid list-none gap-2 p-0" id="done-tasks"></ul>
+      <p class="text-[#625e59] dark:text-[#c4b8af] py-4" id="done-empty">Выполненных задач пока нет.</p>
+    </section>
+  </main>
+  <template id="task-template">
+    <li class="group grid gap-[.55rem] rounded-[.8rem] border border-[#ded8ce] bg-white p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center dark:border-[#544944] dark:bg-[#292524]">
+      <label class="flex min-w-0 cursor-pointer items-center gap-[.7rem]">
+        <input class="size-[1.2rem] shrink-0 appearance-auto accent-[#ad3d25]" type="checkbox">
+        <span class="wrap-anywhere group-data-[done=true]:text-[#625e59] group-data-[done=true]:line-through dark:group-data-[done=true]:text-[#c4b8af]"></span>
+      </label>
+      <div class="flex flex-wrap gap-[.45rem]">
+        <button class="min-h-10 cursor-pointer rounded-[.55rem] border px-[.7rem] py-[.52rem] leading-tight font-semibold border-[#ded8ce] bg-white hover:bg-[#eee9df] dark:border-[#544944] dark:bg-[#292524] dark:hover:bg-[#3a302d]" type="button" data-edit>Изменить</button>
+        <button class="min-h-10 cursor-pointer rounded-[.55rem] border px-[.7rem] py-[.52rem] leading-tight font-semibold border-[#ded8ce] bg-white text-[#ad3d25] hover:bg-[#eee9df] dark:border-[#544944] dark:bg-[#292524] dark:text-[#ffad97] dark:hover:bg-[#3a302d]" type="button" data-delete>Удалить</button>
+      </div>
+    </li>
+  </template>
+  <dialog class="m-auto max-h-[90dvh] w-[min(30rem,calc(100%-2rem))] rounded-2xl border border-[#ded8ce] bg-white p-0 text-inherit backdrop:bg-[#1d1714ad] dark:border-[#544944] dark:bg-[#292524]" id="editor" aria-labelledby="editor-heading">
+    <form class="grid gap-3 p-[1.2rem] [&>div]:justify-end" id="task-form">
+      <h2 class="text-xl font-bold tracking-tight" id="editor-heading">Новая задача</h2>
+      <label for="title">Название</label>
+      <input class="w-full min-w-0 rounded-[.55rem] border border-[#ded8ce] bg-white px-[.8rem] py-[.64rem] placeholder:text-[#625e59] dark:border-[#544944] dark:bg-[#292524] dark:placeholder:text-[#c4b8af]" id="title" required maxlength="120" autofocus>
+      <div class="flex flex-wrap gap-[.45rem]">
+        <button class="min-h-10 cursor-pointer rounded-[.55rem] border px-[.7rem] py-[.52rem] leading-tight font-semibold border-[#ded8ce] bg-white hover:bg-[#eee9df] dark:border-[#544944] dark:bg-[#292524] dark:hover:bg-[#3a302d]" id="cancel" type="button">Отмена</button>
+        <button class="min-h-10 cursor-pointer rounded-[.55rem] border px-[.7rem] py-[.52rem] leading-tight font-semibold border-transparent bg-[#ad3d25] text-white hover:bg-[#8d2d19] dark:bg-[#c65339] dark:hover:bg-[#a7422b]" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <script defer src="todo.js"></script>
+</body>
+</html>
