@@ -16,4 +16,4 @@ npm run format:check
 npm run format
 ```
 
-[Открыть опубликованную работу](https://senkos1.github.io/web-todo-labs/lab9/). Сборка и публикация выполняются через GitHub Actions.
+[Открыть опубликованную работу](https://senkos1.github.io/web-todo-labs/lab9/). 
