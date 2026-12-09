@@ -1,0 +1,27 @@
+@use "tokens" as t;
+
+.shell { max-width: 56rem; margin-inline: auto; padding: 1.25rem 1rem 4rem; }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.brand { display: inline-flex; gap: .6rem; align-items: center; font-weight: 750; text-decoration: none; }
+.mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; background: var(--accent); color: white; }
+.intro { padding-block: 2.8rem 1.5rem; }
+.intro .muted { margin-top: .65rem; }
+.toolbar { display: grid; align-items: center; gap: .6rem; padding: .8rem; background: var(--pale); border: 1px solid var(--border); border-radius: 1rem; }
+.task-group { margin-top: 1.9rem; }
+.profile-nav { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.profile-nav a { font-weight: 650; text-underline-offset: .25em; }
+.profile-nav .router-link-active { text-decoration-thickness: .16em; }
+.auth { display: grid; gap: .65rem; max-width: 32rem; margin-top: 2rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); }
+.auth .button { justify-self: start; }
+.auth h1 { font-size: clamp(2rem, 6vw, 3rem); }
+.about { display: grid; gap: 1rem; margin-top: 2rem; }
+.about h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+.about-steps { display: grid; gap: 1rem; list-style: none; padding: 0; }
+.about-steps li { padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+.about-steps p { margin-top: .35rem; }
+
+@include t.wide {
+  .shell { padding-inline: 1.75rem; }
+  .toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .about-steps { grid-template-columns: repeat(3, 1fr); }
+}
