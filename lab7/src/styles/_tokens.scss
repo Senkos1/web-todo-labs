@@ -1,0 +1,21 @@
+$light: (
+  bg: #f7f5f0, surface: #fff, text: #242323, muted: #625e59,
+  border: #ded8ce, accent: #ad3d25, accent-hover: #8d2d19, pale: #eee9df
+);
+$dark: (
+  bg: #201d1c, surface: #292524, text: #f7f1e9, muted: #c4b8af,
+  border: #544944, accent: #c65339, accent-hover: #a7422b, pale: #3a302d
+);
+
+@mixin theme($colors, $scheme) {
+  color-scheme: $scheme;
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+}
+
+@mixin wide {
+  @media (min-width: 40rem) {
+    @content;
+  }
+}
