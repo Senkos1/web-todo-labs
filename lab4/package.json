@@ -1,0 +1,10 @@
+{
+  "name": "lab4-sass",
+  "private": true,
+  "scripts": {
+    "build": "sass --no-source-map scss/main.scss dist/todo.css"
+  },
+  "devDependencies": {
+    "sass": "1.108.2"
+  }
+}

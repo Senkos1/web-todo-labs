@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач · ЛР №4 · Sass</title>
+  <link rel="stylesheet" href="dist/todo.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">✓</span> Список задач</a>
+      <button class="button secondary" type="button" id="theme" aria-pressed="false">Тёмная тема</button>
+    </header>
+    <section class="intro">
+      <h1>План на день</h1>
+      <p class="muted" id="summary" aria-live="polite"></p>
+    </section>
+    <div class="toolbar">
+      <label class="sr-only" for="search">Поиск по названию</label>
+      <input class="field" id="search" type="search" placeholder="Поиск по названию">
+      <button class="button primary" id="add" type="button">＋ Новая задача</button>
+    </div>
+    <section class="task-group" aria-labelledby="open-title">
+      <h2 id="open-title">В работе</h2>
+      <ul class="tasks" id="open-tasks"></ul>
+      <p class="muted empty" id="open-empty">Задач в работе нет.</p>
+    </section>
+    <section class="task-group" aria-labelledby="done-title">
+      <h2 id="done-title">Выполнено</h2>
+      <ul class="tasks" id="done-tasks"></ul>
+      <p class="muted empty" id="done-empty">Выполненных задач пока нет.</p>
+    </section>
+  </main>
+  <template id="task-template">
+    <li class="task">
+      <label class="task-label">
+        <input class="checkbox" type="checkbox">
+        <span class="task-name"></span>
+      </label>
+      <div class="task-actions">
+        <button class="button secondary" type="button" data-edit>Изменить</button>
+        <button class="button danger" type="button" data-delete>Удалить</button>
+      </div>
+    </li>
+  </template>
+  <dialog class="dialog" id="editor" aria-labelledby="editor-heading">
+    <form class="editor" id="task-form">
+      <h2 id="editor-heading">Новая задача</h2>
+      <label for="title">Название</label>
+      <input class="field" id="title" required maxlength="120" autofocus>
+      <div class="task-actions">
+        <button class="button secondary" id="cancel" type="button">Отмена</button>
+        <button class="button primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <script defer src="todo.js"></script>
+</body>
+</html>
