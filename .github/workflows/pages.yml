@@ -1,0 +1,62 @@
+name: Build and publish To-Do labs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Build and check all versions
+        run: |
+          mkdir -p site
+          cp index.html site/
+          for lab in lab4 lab4-tailwind lab6 lab7 lab9; do
+            [ -d "$lab" ] || continue
+            npm ci --prefix "$lab"
+            npm run build --prefix "$lab"
+            mkdir -p "site/$lab"
+            if [ "$lab" = lab4 ] || [ "$lab" = lab4-tailwind ]; then
+              cp "$lab/index.html" "$lab/todo.js" "site/$lab/"
+              cp -r "$lab/dist" "site/$lab/"
+            else
+              cp -r "$lab/dist/." "site/$lab/"
+            fi
+            if [ "$lab" = lab9 ]; then
+              npm run format:check --prefix "$lab"
+            fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
